@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootcamp de 5 días: de cero a primer resultado</title>
+<style>
+:root{--ink:#12263a;--paper:#eef2f1;--teal:#1f7a6d;--gold:#e0a526;--line:#cdd8d5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+header{background:var(--ink);color:#fff;padding:26px 16px;text-align:center}
+header h1{font-size:clamp(1.5rem,5vw,2.2rem)}
+header p{margin:8px auto 0;max-width:560px;color:#f1d58a}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:10px;background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;font-size:1rem;cursor:pointer}
+nav button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:880px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.box h2{font-size:1.3rem;margin-bottom:6px}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid #aebdb9;border-radius:8px;font-size:1rem;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.btn{background:var(--gold);color:var(--ink);border:0;padding:12px 20px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:14px}
+.msg{margin-top:12px;padding:12px;border-radius:8px;background:#e3f1ee;border-left:5px solid var(--teal)}
+.warn{background:#fdf3d8;border-left-color:var(--gold)}
+details{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px}
+summary{padding:14px;font-weight:700;cursor:pointer;font-family:Georgia,serif;font-size:1.05rem}
+details div{padding:0 14px 14px}
+details p{margin:8px 0}
+q{font-style:italic;color:#0e5a4f}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+th{background:#e3ebe9}
+td input{min-width:70px;padding:8px}
+.small{font-size:.88rem;color:#4a5c68}
+footer{text-align:center;padding:22px 12px;font-size:.88rem;color:#4a5c68}
+</style>
+</head>
+<body>
+<header>
+<h1>Bootcamp de 5 días: de cero a primer resultado</h1>
+<p>Haz algo real con tus propios contactos y tus propios números, antes de decidir.</p>
+</header>
+<nav>
+<button data-t="ficha" class="on">Mi ficha</button>
+<button data-t="prog">Programa</button>
+<button data-t="sim">Simulador</button>
+<button data-t="tab">Tablero</button>
+</nav>
+<main>
+
+<section id="ficha" class="on">
+<div class="box">
+<h2>Ficha de diagnóstico</h2>
+<p class="small">Se guarda en este dispositivo. Llénala el día 1.</p>
+<div class="grid">
+<div><label for="nombre">Nombre</label><input id="nombre"></div>
+<div><label for="empresa">Empresa o marca con la que trabajas</label><input id="empresa"></div>
+<div><label for="meta">Meta mensual (Bs)</label><input id="meta" type="number" min="0" inputmode="numeric"></div>
+<div><label for="horas">Horas disponibles por día</label><input id="horas" type="number" min="0" step="0.25" inputmode="decimal"></div>
+<div><label for="cont">Contactos que puedes trabajar</label><input id="cont" type="number" min="0" inputmode="numeric"></div>
+</div>
+<label class="chk"><input type="checkbox" id="c1">Tengo una meta concreta con fecha.</label>
+<label class="chk"><input type="checkbox" id="c2">Puedo dedicar mínimo 30 a 45 minutos al día durante 5 días.</label>
+<label class="chk"><input type="checkbox" id="c3">Tengo WhatsApp activo y una lista de contactos para trabajar.</label>
+<label class="chk"><input type="checkbox" id="c4">Haré los ejercicios, no solo escucharé.</label>
+<button class="btn" id="gf">Guardar ficha</button>
+<div id="cal" class="msg" hidden></div>
+</div>
+</section>
+
+<section id="prog">
+<div class="box">
+<h2>Programa día por día</h2>
+<label for="track">¿Para quién es?</label>
+<select id="track">
+<option value="nuevo">Prospecto nuevo</option>
+<option value="equipo">Equipo antiguo (reactivación)</option>
+</select>
+<p class="small" id="tnote"></p>
+</div>
+<div id="dias"></div>
+<div class="box">
+<h2>Reglas de honestidad</h2>
+<p>Muestra siempre los tres escenarios, incluido el conservador. Presenta la distribución real de rangos e ingresos de tu compañía. Aclara que cinco días prueban que se puede empezar, no que el resultado esté garantizado. No uses frases como “ingreso asegurado”.</p>
+</div>
+</section>
+
+<section id="sim">
+<div class="box">
+<h2>Simulador con tus números</h2>
+<p class="small">Usa los datos reales que sacaste el día 3. Si aún no los tienes, deja los valores de ejemplo.</p>
+<div class="grid">
+<div><label for="sc">Contactos que trabajas por semana</label><input id="sc" type="number" min="0" value="30"></div>
+<div><label for="sr">% que responde</label><input id="sr" type="number" min="0" max="100" value="40"></div>
+<div><label for="sd">% de respuestas que ve una demostración</label><input id="sd" type="number" min="0" max="100" value="25"></div>
+<div><label for="sk">% de demostraciones que compra o se afilia</label><input id="sk" type="number" min="0" max="100" value="20"></div>
+<div><label for="sp">Ingreso promedio por resultado (Bs)</label><input id="sp" type="number" min="0" value="150"></div>
+<div><label for="sm">Meta mensual (Bs)</label><input id="sm" type="number" min="0" value="3000"></div>
+</div>
+<button class="btn" id="gs">Calcular escenarios</button>
+<div class="tw" id="sout"></div>
+<p class="small">Es una estimación hecha con tus propios datos y no una garantía de resultados. El escenario conservador baja tus tasas un 30% y el optimista las sube un 30%.</p>
+</div>
+</section>
+
+<section id="tab">
+<div class="box">
+<h2>Tablero de seguimiento</h2>
+<p class="small">Anota cada día. Metas de ejemplo para la semana: 30 contactos, 10 respuestas, 2 demostraciones, 1 resultado. Ajústalas a tu realidad.</p>
+<div class="tw"><table id="tb"></table></div>
+<div id="tot" class="msg"></div>
+<button class="btn" id="rt">Borrar tablero</button>
+</div>
+</section>
+
+</main>
+<footer>© 2026 TechRep SRL. Todos los derechos reservados.</footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var S={g:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.t)});
+document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x===b)});
+if(b.dataset.t==='sim'&&$('meta').value&&!simTouched){$('sm').value=$('meta').value}
+window.scrollTo(0,0)}});
+var simTouched=false;$('sm').oninput=function(){simTouched=true};
+
+/* Ficha */
+var FI=['nombre','empresa','meta','horas','cont'],CK=['c1','c2','c3','c4'];
+(function(){var f=S.g('bc_ficha',{});FI.forEach(function(i){if(f[i]!=null)$(i).value=f[i]});CK.forEach(function(i){$(i).checked=!!f[i]});if(Object.keys(f).length)cal()})();
+function cal(){var n=CK.filter(function(i){return $(i).checked}).length,m=$('cal');m.hidden=false;
+if(n===4){m.className='msg';m.textContent='Cumples los cuatro requisitos. Puedes empezar el bootcamp.'}
+else{m.className='msg warn';m.textContent='Cumples '+n+' de 4 requisitos. Antes de empezar, conviene resolver los que faltan.'}}
+$('gf').onclick=function(){var f={};FI.concat(CK).forEach(function(i){f[i]=CK.indexOf(i)>-1?$(i).checked:$(i).value});S.s('bc_ficha',f);cal()};
+
+/* Programa */
+var P={
+nuevo:[
+{t:'Día 1. Diagnóstico y meta',o:'Que la persona tenga una meta clara y su lista de contactos.',g:'Antes de hablarte de productos, quiero entender qué quieres lograr. ¿Cuánto necesitas al mes y para qué?',a:'Llenar la ficha y clasificar 50 contactos en cercanos, tibios y fríos.',e:'Meta escrita y lista de 50 contactos.'},
+{t:'Día 2. Tu historia',o:'Que pruebe un producto o herramienta y cuente su experiencia real.',g:'Cuéntame en tres frases: qué problema tenías, qué probaste y qué cambió. Solo lo que de verdad viviste, sin adornos.',a:'Usar un producto de la línea que más le interese y redactar su historia. Escribir el mensaje de invitación.',e:'Historia de 3 frases y mensaje de invitación listo.'},
+{t:'Día 3. Primeras conversaciones',o:'Que hable con 10 personas y registre lo que pasa.',g:'Hola [nombre], estoy aprendiendo algo nuevo y me gustaría tu opinión sincera, sin presión. ¿Tienes 10 minutos esta semana?',a:'Ensayar el guion contigo y contactar a 10 personas de su lista. Anotar quién respondió.',e:'Registro de 10 conversaciones con su resultado.'},
+{t:'Día 4. Tus números',o:'Que vea una proyección hecha con sus propios datos.',g:'Mira: respondió el [X]% de los que contactaste. Con ese ritmo, esto es lo que podrías lograr en tres escenarios, incluido el más cauteloso.',a:'Cargar sus cifras del día 3 en el simulador y revisar los tres escenarios contigo.',e:'Proyección a 30 y 90 días anotada.'},
+{t:'Día 5. Revisión y decisión',o:'Que decida con evidencia propia, sin presión.',g:'Este es tu tablero: esto lograste y esto proyectas. ¿Te conviene empezar, elegir un plan más pequeño o esperar? Cualquier respuesta es válida.',a:'Revisar el tablero completo y definir el plan de los próximos 30 días.',e:'Decisión informada y plan de 30 días.'}],
+equipo:[
+{t:'Día 1. Reencuentro y meta',o:'Saber quién está activo, dormido o inactivo, y fijar una meta del mes.',g:'No vengo a reclamar nada. Vengo a reactivar contigo en 5 días. ¿Cuál es tu meta de este mes y qué te frenó hasta ahora?',a:'Llenar la ficha y clasificar su red en activos, dormidos e inactivos.',e:'Meta escrita y mapa de su red.'},
+{t:'Día 2. Elegir un producto',o:'Enfocarse en una sola línea de productos para no dispersarse.',g:'Elige el producto que mejor conoces y con el que tienes una historia real. Hoy trabajamos solo con ese.',a:'Escoger un producto, repasar sus beneficios y escribir su historia en tres frases.',e:'Producto elegido, historia y mensaje de reactivación.'},
+{t:'Día 3. Reactivar contactos',o:'Retomar conversaciones con clientes y contactos dormidos.',g:'Hola [nombre], hace tiempo que no hablamos. Tengo algo nuevo que creo que te puede servir, ¿te cuento en 2 minutos?',a:'Contactar a 10 clientes o contactos dormidos y registrar cada respuesta.',e:'Registro de 10 conversaciones de reactivación.'},
+{t:'Día 4. Tus números',o:'Comparar el ritmo actual con el del mes anterior.',g:'Estos son tus números de esta semana frente a los del mes pasado. Veamos qué escenario es realista para ti.',a:'Cargar sus cifras reales en el simulador y comparar con su resultado anterior.',e:'Proyección a 30 y 90 días y una mejora concreta a probar.'},
+{t:'Día 5. Revisión y compromiso',o:'Cerrar con un plan de 30 días y activar la duplicación.',g:'Esto lograste en 5 días. Tu compromiso de 30 días es [meta]. Y cada uno trae a una persona al próximo bootcamp.',a:'Revisar el tablero, fijar el plan de 30 días e invitar a una persona al siguiente grupo.',e:'Plan de 30 días y una invitación hecha.'}]};
+var NT={nuevo:'Ideal para quien duda en afiliarse. Sesión individual o grupal de 30 a 45 minutos al día.',equipo:'Para grupos por videollamada: 5 noches de 45 minutos con reporte individual. Al final, dale seguimiento cercano a quienes mejor resultado tengan.'};
+function pr(){var k=$('track').value,h='';$('tnote').textContent=NT[k];
+P[k].forEach(function(d,i){h+='<details'+(i===0?' open':'')+'><summary>'+d.t+'</summary><div><p><b>Objetivo:</b> '+d.o+'</p><p><b>Guion:</b> <q>'+d.g+'</q></p><p><b>Tarea:</b> '+d.a+'</p><p><b>Entregable:</b> '+d.e+'</p></div></details>'});$('dias').innerHTML=h}
+$('track').onchange=pr;pr();
+
+/* Simulador */
+function fm(n){return Math.round(n).toLocaleString('es-BO')}
+$('gs').onclick=function(){
+var c=+$('sc').value||0,r=+$('sr').value||0,d=+$('sd').value||0,k=+$('sk').value||0,p=+$('sp').value||0,m=+$('sm').value||0;
+var E=[['Conservador',.7],['Realista',1],['Optimista',1.3]];
+var h='<table><tr><th>Escenario</th><th>Resultados en 30 días</th><th>Ingreso en 30 días (Bs)</th><th>% de tu meta</th><th>Ingreso en 90 días (Bs)</th></tr>';
+E.forEach(function(e){var f=e[1],q=Math.min(1,r*f/100)*Math.min(1,d*f/100)*Math.min(1,k*f/100),res=c*4.3*q,i30=res*p,pc=m>0?Math.round(i30/m*100):0;
+h+='<tr><td>'+e[0]+'</td><td>'+res.toFixed(1)+'</td><td>'+fm(i30)+'</td><td>'+pc+'%</td><td>'+fm(i30*3)+'</td></tr>'});
+$('sout').innerHTML=h+'</table>'};
+$('gs').onclick();
+
+/* Tablero */
+var CO=['Contactos','Respuestas','Demostraciones','Resultados','Minutos'],MT=[30,10,2,1,null];
+var T=S.g('bc_tab',[]);
+function bt(){var h='<tr><th>Día</th>'+CO.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>';
+for(var i=0;i<5;i++){h+='<tr><td>Día '+(i+1)+'</td>';for(var j=0;j<5;j++){var v=(T[i]&&T[i][j])||'';h+='<td><input type="number" min="0" inputmode="numeric" aria-label="'+CO[j]+' día '+(i+1)+'" data-i="'+i+'" data-j="'+j+'" value="'+v+'"></td>'}h+='</tr>'}
+$('tb').innerHTML=h;
+$('tb').querySelectorAll('input').forEach(function(x){x.oninput=function(){var i=+x.dataset.i,j=+x.dataset.j;T[i]=T[i]||[0,0,0,0,0];T[i][j]=+x.value||0;S.s('bc_tab',T);tt()}});tt()}
+function tt(){var s=[0,0,0,0,0];T.forEach(function(r){if(r)for(var j=0;j<5;j++)s[j]+=r[j]||0});
+$('tot').innerHTML='<b>Totales de la semana:</b> '+CO.map(function(x,j){return x+': '+s[j]+(MT[j]?' de '+MT[j]+' ('+Math.round(s[j]/MT[j]*100)+'%)':'')}).join(' | ')}
+$('rt').onclick=function(){if(confirm('¿Borrar todo el tablero?')){T=[];S.s('bc_tab',T);bt()}};
+bt();
+</script>
+</body>
+</html>
